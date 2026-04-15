@@ -54,6 +54,9 @@ def check_manifest_freshness(
         "age_hours": round(age_hours, 3),
         "sla_hours": sla_hours,
     }
+    # Guardrail: timestamp tương lai không được coi là fresh.
+    if age_hours < 0:
+        return "FAIL", {**detail, "reason": "freshness_timestamp_in_future"}
     if age_hours <= sla_hours:
         return "PASS", detail
     return "FAIL", {**detail, "reason": "freshness_sla_exceeded"}

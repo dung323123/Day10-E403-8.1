@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
+from transform.embedding_factory import build_embedding_function
 
 load_dotenv()
 ROOT = Path(__file__).resolve().parent
@@ -38,17 +39,26 @@ def main() -> int:
         import chromadb
         from chromadb.utils import embedding_functions
     except ImportError:
-        print("pip install chromadb sentence-transformers", file=sys.stderr)
+        print("pip install -r requirements.txt", file=sys.stderr)
         return 1
 
     qpath = Path(args.questions)
     qs = json.loads(qpath.read_text(encoding="utf-8"))
     db_path = os.environ.get("CHROMA_DB_PATH", str(ROOT / "chroma_db"))
     collection_name = os.environ.get("CHROMA_COLLECTION", "day10_kb")
-    model_name = os.environ.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+    provider = os.environ.get("EMBEDDING_PROVIDER", "auto")
+    model_name = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
 
     client = chromadb.PersistentClient(path=db_path)
-    emb = embedding_functions.SentenceTransformerEmbeddingFunction(model_name=model_name)
+    try:
+        emb, _ = build_embedding_function(
+            embedding_functions,
+            provider=provider,
+            model_name=model_name,
+        )
+    except ValueError as e:
+        print(f"Embedding config error: {e}", file=sys.stderr)
+        return 1
     col = client.get_collection(name=collection_name, embedding_function=emb)
 
     out = Path(args.out)
