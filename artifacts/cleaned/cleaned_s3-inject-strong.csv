@@ -1,0 +1,5 @@
+chunk_id,doc_id,chunk_text,effective_date,exported_at
+policy_refund_v4_1_9ab770024b5757e6,policy_refund_v4,Yêu cầu hoàn tiền được chấp nhận trong vòng 14 ngày làm việc kể từ khi xác nhận đơn hàng.,2026-03-01,2026-04-15T09:00:00
+policy_refund_v4_2_69a6793607069cc4,policy_refund_v4,"Theo bản sync cũ, cửa sổ refund là 14 ngày làm việc và CS xử lý trong 1 ngày.",2026-03-01,2026-04-15T09:00:00
+sla_p1_2026_3_18b806fe7cecb8fe,sla_p1_2026,Ticket P1 phản hồi đầu tiên trong 15 phút và resolution trong 4 giờ.,2026-03-15,2026-04-15T09:00:00
+it_helpdesk_faq_4_ba09094c6802344b,it_helpdesk_faq,Tài khoản bị khóa sau 5 lần đăng nhập sai liên tiếp.,2026-03-01,2026-04-15T09:00:00

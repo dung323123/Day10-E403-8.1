@@ -1,0 +1,5 @@
+chunk_id,doc_id,chunk_text,effective_date,exported_at
+policy_refund_v4_1_915ea620f6018485,policy_refund_v4,CS Agent xác nhận yêu cầu refund hợp lệ nếu ticket được gửi trong 7 ngày làm việc và đơn chưa mở seal.,2026-03-01,2026-04-15T09:00:00
+policy_refund_v4_2_ab88f9c708681ee7,policy_refund_v4,Bản sync cũ ghi thời hạn 7 ngày làm việc cho refund request trước khi chuyển Finance xử lý. [cleaned: stale_refund_window],2026-03-01,2026-04-15T09:00:00
+sla_p1_2026_3_dc78da40757b26a2,sla_p1_2026,Sự cố P1 cần first response 15 phút và cập nhật stakeholder mỗi 30 phút đến khi resolve.,2026-03-15,2026-04-15T09:00:00
+policy_refund_v4_4_e50acdde08cd09f4,policy_refund_v4,Nếu khách hàng chọn store credit thì giá trị hoàn có thể là 110 phần trăm theo policy v4.,2026-03-01,2026-04-15T09:00:00

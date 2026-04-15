@@ -1,0 +1,14 @@
+{
+  "run_id": "s3-inject-strong",
+  "run_timestamp": "2026-04-15T03:50:15.459379+00:00",
+  "raw_path": "data/raw/policy_export_dirty_s3_strong.csv",
+  "raw_records": 6,
+  "cleaned_records": 4,
+  "quarantine_records": 2,
+  "latest_exported_at": "2026-04-15T09:00:00",
+  "no_refund_fix": true,
+  "skipped_validate": true,
+  "cleaned_csv": "artifacts/cleaned/cleaned_s3-inject-strong.csv",
+  "chroma_path": "./chroma_db",
+  "chroma_collection": "day10_kb"
+}

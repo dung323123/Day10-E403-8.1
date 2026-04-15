@@ -1,0 +1,7 @@
+chunk_id,doc_id,chunk_text,effective_date,exported_at,reason,effective_date_normalized
+102,policy_refund_v4,CS Agent xác nhận yêu cầu refund hợp lệ nếu ticket được gửi trong 7 ngày làm việc và đơn chưa mở seal.,2026-03-01,2026-04-15T09:00:00,duplicate_chunk_text,
+104,it_helpdesk_faq,,2026-03-01,2026-04-15T09:00:00,missing_chunk_text,
+105,it_helpdesk_faq,Reset mật khẩu qua cổng SSO nội bộ hoặc gọi ext 9000 để mở khóa tài khoản.,,2026-04-15T09:00:00,missing_effective_date,
+106,hr_leave_policy,Nhân viên dưới 3 năm được 10 ngày phép năm và manager phê duyệt trong 1 ngày làm việc (bản 2025).,2025-06-01,2026-04-15T09:00:00,stale_hr_policy_effective_date,2025-06-01
+107,access_control_sop,"Yêu cầu quyền Level 4 cần IT Manager và CISO phê duyệt, thời gian xử lý 5 ngày làm việc.",2026-03-01,2026-04-15T09:00:00,unknown_doc_id,
+109,sla_p1_2026,Sự cố P1 cần first response 15 phút và cập nhật stakeholder mỗi 30 phút đến khi resolve.,2026-03-15,2026-04-15T09:00:00,duplicate_chunk_text,
