@@ -36,13 +36,13 @@ Tôi phụ trách đầu vào dữ liệu và lớp quality gate nên làm việ
 
 ## 2. Một quyết định kỹ thuật (100–150 từ)
 
-Quyết định kỹ thuật quan trọng nhất của tôi là tách rõ `halt` và `warn` trong expectation, đồng thời cho phép `--skip-validate` chỉ để demo Sprint 3. Với dữ liệu production-like, tôi coi các lỗi làm sai chính sách (ví dụ stale refund `14 ngày`) là `halt` để chặn publish. Với tín hiệu chất lượng mềm hơn (token chưa normalize), tôi để `warn` để không làm nghẽn pipeline. Tôi cũng bổ sung rule kiểm tra `exported_at` hợp lệ ISO ở clean và expectation tương ứng (`exported_at_iso_datetime`) để dữ liệu có thể truy vết freshness tốt hơn. Sau Sprint 4, tôi tiếp tục vá thêm guardrail freshness: timestamp tương lai (`age_hours < 0`) bị `FAIL` thay vì PASS giả. Quyết định này giúp báo cáo monitor phản ánh đúng rủi ro vận hành.
+Quyết định kỹ thuật quan trọng nhất của tôi là tách rõ `halt` và `warn` trong expectation, đồng thời cho phép `--skip-validate` chỉ để demo Sprint 3. Với dữ liệu production-like, tôi coi các lỗi làm sai chính sách (ví dụ stale refund `14 ngày`) là `halt` để chặn publish. Với tín hiệu chất lượng mềm hơn (token chưa normalize), tôi để `warn` để không làm nghẽn pipeline. Tôi cũng bổ sung rule kiểm tra `exported_at` hợp lệ ISO ở clean và expectation tương ứng (`exported_at_iso_datetime`) để dữ liệu có thể truy vết freshness tốt hơn. Ngoài ra, tôi quyết định thực hiện dedupe chỉ sau khi các trường đã được normalize đồng nhất (SLA severity, time units). Quyết định này giúp thuật toán dedupe phát hiện nhiều bản ghi trùng lặp nội dung thực tế hơn, mang lại tập dữ liệu sạch nhất.
 
 ---
 
 ## 3. Một lỗi hoặc anomaly đã xử lý (100–150 từ)
 
-Anomaly rõ nhất tôi xử lý là lỗi path khi chạy inject với `--raw data/raw/policy_export_dirty_v2.csv`: pipeline crash ở bước ghi manifest với `ValueError` do `raw_path.relative_to(ROOT)` không tương thích giữa relative và absolute path. Triệu chứng xuất hiện ngay sau khi embed xong, khiến run không kết thúc dù phần clean/validate đã pass. Tôi fix bằng cách chuẩn hóa `raw_path = Path(args.raw).resolve()` và thêm helper hiển thị path an toàn khi path không nằm dưới `ROOT`. Sau fix, lệnh inject chạy hết, có `manifest_written` và `PIPELINE_OK`. Song song, tôi xử lý anomaly monitor PASS giả do timestamp tương lai bằng cách đổi logic freshness: nếu `age_hours < 0` thì `FAIL` với reason `freshness_timestamp_in_future`.
+Anomaly rõ nhất tôi xử lý là lỗi path khi chạy inject với `--raw data/raw/policy_export_dirty_v2.csv`: pipeline crash ở bước ghi manifest với `ValueError` do `raw_path.relative_to(ROOT)` không tương thích giữa relative và absolute path. Triệu chứng xuất hiện ngay sau khi embed xong, khiến run không kết thúc dù phần clean/validate đã pass. Tôi fix bằng cách chuẩn hóa `raw_path = Path(args.raw).resolve()` và thêm helper hiển thị path an toàn khi path không nằm dưới `ROOT`. Sau fix, lệnh inject chạy hết, có `manifest_written` và `PIPELINE_OK`. Bên cạnh đó, tôi gặp anomaly khi xử lý các chuỗi thời gian viết tắt không theo chuẩn (ví dụ '1d' hoặc '4hrs'). Anomaly này làm nhiễu kết quả đánh giá, nên tôi đã tối ưu logic normalization để bao phủ toàn bộ biến thể.
 
 ---
 
